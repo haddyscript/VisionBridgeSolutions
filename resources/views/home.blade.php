@@ -774,66 +774,6 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
 </script>
 
 {{-- ============================================================
-     LIMITED-TIME $149 LANDING PAGE PROMOTION (2026-11-06 work order)
-     First thing on the page, deliberately static: no opacity-0 / intro
-     animation and no click needed to see it (unlike the hero below).
-     "Limited Time Only" with NO expiration date — none is approved.
-     ============================================================ --}}
-<section id="landing-promo" aria-label="Limited-time $149 landing page offer" class="relative overflow-hidden"
-         style="background:linear-gradient(155deg,#0A0D11 0%,#111D33 45%,#0A0D11 100%);border-bottom:3px solid #C9A84C;">
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
-         style="background:radial-gradient(ellipse 60% 70% at 85% 40%,rgba(201,168,76,.16) 0%,transparent 70%);"></div>
-
-    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 pt-28 sm:pt-32 pb-14 sm:pb-16 grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
-        <div class="lg:col-span-3 text-center lg:text-left">
-            <span class="inline-block bg-gold text-navy text-xs sm:text-sm font-extrabold tracking-widest uppercase px-4 py-1.5 mb-5"
-                  style="clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);">Limited Time Only</span>
-
-            <h2 class="font-display font-extrabold uppercase text-white leading-[1.05]" style="font-size:clamp(2.2rem,5.5vw,4.4rem);">
-                Landing Pages<br class="hidden sm:block">
-                Starting At <span class="text-gold">$149!</span>
-            </h2>
-
-            <p class="mt-4 text-lg sm:text-xl text-white/80 font-medium">
-                One-time design fee. A professional, mobile-friendly landing page for your business, church, or ministry.
-            </p>
-
-            <div class="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                <a href="{{ route('intake.create', ['service' => 'Landing Page Development', 'promo' => 'landing-149']) }}"
-                   class="inline-flex items-center gap-2.5 bg-gold hover:bg-gold-dark text-navy font-extrabold text-lg uppercase tracking-wide px-10 py-4 shadow-xl transition-colors"
-                   style="clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);">
-                    Get Started
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </a>
-                <a href="#plans" class="text-sm font-bold uppercase tracking-widest text-white/85 hover:text-gold border-b border-white/30 hover:border-gold pb-0.5 transition-colors">
-                    Optional Website Care Plans Available
-                </a>
-            </div>
-
-            <p class="mt-5 text-xs sm:text-sm text-white/55">Hosting and domain fees are separate.</p>
-        </div>
-
-        <div class="lg:col-span-2 bg-white/[.06] border border-gold/40 px-7 py-7 sm:px-8"
-             style="clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);">
-            <p class="text-gold text-sm font-extrabold uppercase tracking-widest mb-5">What's Included</p>
-            <ul class="space-y-3.5">
-                @foreach (['Up to 5 sections', 'Mobile-friendly design', 'Contact form', 'Basic SEO', 'One revision round'] as $promoItem)
-                    <li class="flex items-center gap-3 text-white text-base sm:text-lg font-semibold">
-                        <span class="w-7 h-7 rounded-full bg-gold/15 text-gold flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        {{ $promoItem }}
-                    </li>
-                @endforeach
-            </ul>
-            <p class="mt-6 pt-5 border-t border-white/10 text-sm text-white/70">
-                <strong class="text-white">No monthly fees required.</strong> Add a Website Care Plan anytime — or pay per revision.
-            </p>
-        </div>
-    </div>
-</section>
-
-{{-- ============================================================
      HERO SECTION — dark theme
      ============================================================ --}}
 <section id="hero" class="hero-dark relative min-h-screen flex items-center overflow-hidden" style="background:#0B0F17;">
@@ -1553,7 +1493,7 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
                 ['icon' => 'lock',     'label' => 'Lost Access To Your Website Or Domain', 'desc' => 'We\'ll help you recover access to your hosting, domain registrar, and admin accounts.'],
                 ['icon' => 'document', 'label' => 'Need A Landing Page Redesign Or Additional Pages', 'desc' => 'From a single page refresh to brand-new sections, we build on what you already have.'],
                 ['icon' => 'cog',      'label' => 'Add Automation, Forms & Notifications', 'desc' => 'Contact forms, booking flows, and instant notifications — automated so nothing slips through.'],
-                ['icon' => 'dollar',   'label' => 'Affordable Website Care Plans That Save You Money', 'desc' => 'Optional monthly care plans covering hosting, updates, and support — or skip the monthly fee and pay per revision.'],
+                ['icon' => 'dollar',   'label' => 'Affordable Website Care Plans That Save You Money', 'desc' => 'Monthly care plans covering hosting, updates, and support — for less than piecing it together yourself.'],
             ] as $painPoint)
                 <div class="redesign-teaser-row{{ $loop->last ? ' sm:col-span-2' : '' }}" tabindex="0">
                     <div class="redesign-teaser-row-inner">
@@ -1992,7 +1932,7 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
                 </div>
                 <div id="values-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     @foreach([
-                        ['icon'=>'users',       'image'=>'image/Client_Ownership.png',    'title'=>'Client Ownership',    'desc'=>'Once your project is paid in full, you own your website design, content, branding, and domain. Hosting and third-party services are managed for you and billed separately.'],
+                        ['icon'=>'users',       'image'=>'image/Client_Ownership.png',    'title'=>'Client Ownership',    'desc'=>'Your website, your brand, your data — always. We ensure you retain full ownership of every digital asset we create for you.'],
                         ['icon'=>'shield',      'image'=>'image/Long_Term_Stability.png', 'title'=>'Long-Term Stability',  'desc'=>'We don\'t just build and disappear. We provide ongoing support to keep your website secure, updated, and performing.'],
                         ['icon'=>'sparkles',    'image'=>'image/Faith_Base_Values.png',    'title'=>'Faith-Based Values',   'desc'=>'Rooted in integrity and service, we bring faith-based principles to every client relationship and project we undertake.'],
                         ['icon'=>'swatch',      'image'=>'image/Custom_Solutions.png',     'title'=>'Custom Solutions',     'desc'=>'No templates, no shortcuts. Every website is custom-designed to reflect your unique brand and mission.'],
@@ -2273,7 +2213,7 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
         {{-- 4 premium feature cards --}}
         <div id="why-feature-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach([
-                ['image'=>'image/Ownership_First.png',       'title'=>'Ownership First',     'desc'=>'Paid in full, your design, content, branding, and domain are yours. Hosting is a managed service.'],
+                ['image'=>'image/Ownership_First.png',       'title'=>'Ownership First',     'desc'=>'You own everything — domain, content, hosting, data. Always.'],
                 ['image'=>'image/Mobile_First_Design.png',   'title'=>'Mobile-First Design',  'desc'=>'Every site is built to perform beautifully on any device.'],
                 ['image'=>'image/Partnership_Approach.png',  'title'=>'Partnership Approach', 'desc'=>'We work with you, not just for you, through every stage.'],
                 ['image'=>'image/Fast_Reliable.png',         'title'=>'Fast & Reliable',      'desc'=>'Optimized for speed, uptime, and a seamless user experience.'],
@@ -2438,17 +2378,8 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
             <div class="relative flex flex-col items-center justify-center text-center" style="min-height:230px;">
                 <span id="plans-kicker" class="kicker-tag inline-flex items-center text-teal text-sm font-semibold tracking-widest uppercase mb-3" style="opacity:0;transform:translateX(-20px)">Protect Your Investment</span>
                 <h2 id="plans-heading" class="section-title" style="opacity:0;transform:translateY(40px)">Website Care Plans</h2>
-                <p id="plans-subtitle" class="section-subtitle" style="opacity:0;transform:translateY(20px)">Protect your investment with professional website care designed to keep your website secure, updated, optimized, and performing month after month — completely optional.</p>
+                <p id="plans-subtitle" class="section-subtitle" style="opacity:0;transform:translateY(20px)">Protect your investment with professional website care designed to keep your website secure, updated, optimized, and performing month after month.</p>
             </div>
-        </div>
-
-        {{-- "No Monthly Fees Required" banner (2026-11 work order) — Care
-             Plans are optional; clients can pay per revision instead. Not
-             tied to the section's scroll animation so it's always visible. --}}
-        <div class="max-w-4xl mx-auto -mt-10 mb-14 text-center border-2 border-gold bg-navy px-6 py-8 shadow-xl" style="clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);">
-            <p class="font-display font-extrabold uppercase tracking-wide text-gold leading-tight" style="font-size:clamp(1.9rem,5vw,3.25rem);">No Monthly Fees Required!</p>
-            <p class="mt-3 text-white text-lg sm:text-xl font-semibold">Monthly Website Care Plans Are Optional — Pay Per Revision!</p>
-            <p class="mt-3 text-white/70 text-sm sm:text-base max-w-2xl mx-auto">Buy your website with no recurring charges. Need changes later? Request a revision and we'll quote it before any work begins — or add a Care Plan anytime for ongoing care.</p>
         </div>
 
         <div id="plans-carousel" class="relative max-w-5xl mx-auto" style="opacity:0;transform:translateY(40px);">
@@ -2550,17 +2481,6 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
             </div>
         </div>
 
-        {{-- Pay-per-revision alternative to the monthly plans above --}}
-        <div class="max-w-3xl mx-auto mt-12 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 border-2 border-dashed border-gray-300 bg-white px-6 py-6">
-            <div class="text-center sm:text-left shrink-0">
-                <p class="font-extrabold text-xl uppercase tracking-wide text-navy">No Care Plan</p>
-                <p><span class="text-4xl font-extrabold text-navy">$0</span><span class="text-gray-600 text-base font-semibold">/month</span></p>
-            </div>
-            <p class="text-base font-medium text-gray-700 text-center sm:text-left">
-                <strong class="text-navy">Pay per revision instead.</strong> Every website package can be purchased without a monthly plan — when you need changes, submit a revision request and we'll quote it for your approval first.
-            </p>
-        </div>
-
         {{-- Path for the undecided — cross-sell into the existing consultation booking flow --}}
         <p class="text-center text-base font-medium text-gray-700 mt-10">
             Not sure which plan is right for you?
@@ -2658,7 +2578,7 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
                     </div>
                     <div>
                         <h4 class="font-extrabold text-sm md:text-lg mb-1 md:mb-2 transition-colors duration-200 group-hover:text-gold" style="color:#15202C;">Full Ownership</h4>
-                        <p class="text-xs md:text-base font-medium leading-relaxed" style="color:rgba(17,29,51,0.74);">Once your project is paid in full, you own your website design, content, branding, and domain. Hosting and third-party services are provided as managed services and billed separately.</p>
+                        <p class="text-xs md:text-base font-medium leading-relaxed" style="color:rgba(17,29,51,0.74);">VisionBridge Solutions retains full ownership of all client websites, branding, hosting accounts, and associated assets.</p>
                     </div>
                 </div>
             </div>
@@ -3590,8 +3510,7 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
             .fromTo('.hero-rating-card', { opacity:0, y:18 }, { opacity:1, y:0, duration:0.55, stagger:0.12 }, '-=0.35')
             .fromTo('#hero-scroll-cue', { opacity:0 }, { opacity:1, duration:0.70 }, '-=1.60');
 
-        var introOverlayEl = document.getElementById('intro-overlay');
-        if (introOverlayEl && introOverlayEl.style.display !== 'none') {
+        if (document.getElementById('intro-overlay')) {
             window.addEventListener('intro:complete', () => heroTl.play(), { once: true });
         } else {
             heroTl.play(); // no intro overlay present — play immediately as before

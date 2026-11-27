@@ -1802,46 +1802,21 @@ Original 404 notes:
 
 `resources/views/errors/404.blade.php` rebuilt around a brand metaphor — an animated **broken bridge** ("Looks like this bridge is out.") under a shimmering gold "404". Shows the exact address the visitor tried, a **Back to Home** button plus a **Go Back** button (only shown when the visitor arrived from another page on this site), and four quick-link cards to keep lost visitors on the site: Our Work, Free Website Check, Book a Consultation, and Client Login (which already forwards a logged-in user to their portal/admin dashboard — the 404 page itself can't tell who's logged in, since Laravel doesn't start the session for unmatched URLs). Subtle background (dot grid, drifting glows, pointer-following glow on mouse devices), staggered entrance, full `prefers-reduced-motion` support, single-column on phones, `noindex` so search engines don't index error pages. Still self-contained (inline CSS, no Tailwind), same as before.
 
-## 125. Care Plans Optional — "No Care Plan, Pay Per Revision" at Onboarding (2026-11-06)
+## 125–129. Reverted: $149 Promo, Optional Care Plans, Ownership Wording (2026-11-27)
 
-Phase 1 of the "No Monthly Fees Required" work order: a client can now finish onboarding and buy a website without a monthly Care Plan.
+VisionBridge is a premium custom-website company and **every client must have a Care Plan**. Everything from the Nov 6 "No Monthly Fees / $149" work order, and its Nov 16 follow-up, was reverted back to how it was before:
 
-- **New option on the Care Plan step** (`portal/care-plan-agreement`). Under the plan cards there's a "No Care Plan — $0/month, pay per revision" choice, and the page copy now says "No monthly fees required." Picking it records a `care_plan_agreements` row with a **NULL `maintenance_plan_id`** (`Project::hasDeclinedCarePlan()`). It creates **no Subscription**, skips the payment-method (card/SetupIntent) step, and goes straight to the Agreement Summary (`onboarding_step` 10).
-- **Migration** `2026_11_06_000001_…` makes `care_plan_agreements.maintenance_plan_id` nullable. This is additive; existing rows are untouched.
-- **Downstream handling.** The Agreement Summary (client and admin preview) shows "No Care Plan — pay per revision ($0/month)" and swaps the recurring-billing authorization text for a per-revision note. The filled agreement PDF writes "No Care Plan - Pay Per Revision / 0.00" on the Care Plan page. The admin project page and onboarding preview show the opt-out. Marking the project Completed starts no billing, and the team alert says so.
-- **Pay per revision** is messaging only for now: revisions are quoted and invoiced manually through the existing admin Payments tool.
-- **Existing subscriptions are unaffected.** Only new onboarding choices change.
-- Prompts for the non-code parts (social posters, the three package proposals, the agreement wording) are in `specs/NO_MONTHLY_FEES_AI_PROMPTS.md`.
+- **Homepage:** the $149 `#landing-promo` section is gone and the intro video autoplays again. The "No Monthly Fees Required" banner and the "No Care Plan" card in `#plans` are removed.
+- **Copy:** Care Plans are no longer described as optional anywhere: Care Plan pages, Contact FAQ, portal FAQ, onboarding welcome, AI assistant.
+- **Ownership wording** is back to the pre-Nov 6 text: homepage, Contact FAQ, welcome-back page.
+- **Portal onboarding:** the "No Care Plan — pay per revision" option is removed, so clients must pick a plan again. The $149 package labels on the deposit, Care Plan, summary and agreement steps are removed, along with the admin "Promo lead" handling.
+- `specs/NO_MONTHLY_FEES_AI_PROMPTS.md` is removed.
 
-## 126. "No Monthly Fees Required" — Website & Portal Copy (2026-11-06)
+What stays:
 
-Phase 2 of the work order. The public site and portal copy now present Care Plans as optional. This builds on §125.
-
-- **Homepage, Website Care Plans section (`#plans`)**: a navy and gold banner sits above the plan cards. It reads **"NO MONTHLY FEES REQUIRED!"** with the subline "Monthly Website Care Plans Are Optional — Pay Per Revision!". A dashed **"No Care Plan — $0/month, pay per revision"** card sits below the plans. The section subtitle now ends "— completely optional". The redesign-teaser care-plan line mentions paying per revision.
-- **Care Plan detail pages**: a second trust line, "Care Plans Are Optional — No Monthly Fees Required, Pay Per Revision Instead".
-- **Contact page FAQ**: "Do I need a Care Plan?" now answers **No**. The hosting and post-launch-support answers no longer imply a plan is required.
-- **Portal FAQ, onboarding welcome checklist**: describe the plan as optional, with pay per revision as the alternative.
-- **Client AI assistant** (`AssistantService::accountFacts`): it now knows when a client chose No Care Plan, so it explains pay per revision instead of treating them as missing a plan.
-
-## 127. Limited-Time $149 Landing Page Promotion — Homepage (2026-11-06)
-
-- **New `#landing-promo` section at the very top of the homepage**, above the hero. It is deliberately **static**: no intro or fade-in animation and no click needed, so it's the first thing visitors see. It has a navy and gold design, with:
-  - a "LIMITED TIME ONLY" tag (no expiration date shown, since none is approved);
-  - the headline "LANDING PAGES STARTING AT $149!" and "One-time design fee";
-  - a "What's Included" card: up to 5 sections, mobile-friendly design, contact form, basic SEO, one revision round;
-  - a prominent **GET STARTED** button;
-  - an "Optional Website Care Plans Available" link that jumps to `#plans`;
-  - the line "Hosting and domain fees are separate."
-- Care Plan pricing, services and benefits are unchanged.
-- **GET STARTED** opens the intake form at `/get-started?service=Landing Page Development&promo=landing-149`. The intake form now preselects a service from `?service=` (only values in its own list match), and `promo=landing-149` pre-fills Website Requirements with a note naming the $149 offer, so the team can see it in the submission.
-- Ad and document prompts (Facebook, Instagram, TikTok; package proposals; agreements) were added as Prompts 4–5 in `specs/NO_MONTHLY_FEES_AI_PROMPTS.md`.
-
-## 128. Website Ownership Wording Corrected (2026-11-06)
-
-- Every public ownership statement now matches the approved client ownership policy: **"Once your project is paid in full, you own your website design, content, branding, and domain. Hosting and third-party services are provided as managed services and billed separately."**
-- Fixed the homepage **Our Team → Full Ownership** card. It wrongly said VisionBridge "retains full ownership of all client websites, branding, hosting accounts, and associated assets."
-- These no longer say the client owns **hosting**: the homepage "Client Ownership" and "Ownership First" cards, the Contact FAQ "Who owns the website?", and the welcome-back "You Own Your Website" card.
-- Prompt 6 in `specs/NO_MONTHLY_FEES_AI_PROMPTS.md` brings proposals and agreements in line with the same wording.
+- **Database unchanged.** No destructive migration. Both migrations stay, `care_plan_agreements.maintenance_plan_id` stays nullable, and the `promo` columns stay unused.
+- **Existing "No Care Plan" clients** who chose it while it was offered keep working. The admin project page shows a **Needs follow-up — No Care Plan on file** banner (`Project::hasNoCarePlanOnFile()`), and the team's "Project Completed" email flags them too.
+- The **Get Started thank-you page fix** is kept (it used to error after every submission), as is skipping the curtain intro on that page.
 
 ## 130. Project Request Submission Log (2026-11-17)
 
@@ -1866,18 +1841,3 @@ Phase 2 of the work order. The public site and portal copy now present Care Plan
 - **Session keep-alive.** While unsent text is in the form, the page pings `GET /portal/keepalive` every 10 minutes, so a long write-up doesn't outlast the 2-hour login session.
 - **No more "Page Expired" page on this form.** If the session still expires, the client is sent back to the form, or to the login page first if they were logged out, and then returned to the form. A message explains the request wasn't sent and their text was saved. The log records this as "session expired … draft kept in their browser".
 
-## 129. $149 Promotion — Shown Immediately + Carried Through the Portal (2026-11-16)
-
-Follow-up to §127 (work order created 2026-11-14).
-
-- **Homepage intro video no longer autoplays.** It used to cover the page for up to 12 seconds, hiding the $149 offer. The `#landing-promo` section is now visible the moment the page loads, on desktop, tablet and phone. The video only plays if a visitor clicks the nav logo. The hero entrance animation starts right away.
-- **Fix: the Get Started form errored after every submission.** It showed a 500 page instead of "Thank You", because the thank-you screen referenced `$orgPlaceholders`, which only exists while the form is shown. The curtain intro is also skipped on the thank-you screen.
-- **Get Started → intake form.** For `?promo=landing-149` visitors:
-  - the ~3-second "Starting Your Project" curtain is skipped;
-  - a $149 package card (one-time design fee, what's included, hosting and domain separate) appears above the form;
-  - the promo is saved on the submission in a new `intake_submissions.promo` column.
-- **Admin.** A promo submission shows a "Promo lead" banner. **Approve & Create Client** tags the project (`projects.promo`), sets its price to **$149**, and creates the standard 50% deposit ($74.50) automatically. No manual quote and no separate "quote ready" email are needed. The project page shows a promo reminder next to the price field.
-- **Client portal.** The deposit step shows "Limited-Time $149 Landing Page" with "Total Price — one-time design fee". The Care Plan step notes that the $149 is one-time, not monthly, to avoid confusion with Growth Care at $149/month. The Agreement Summary lists the Website Package and the one-time design fee. The Agreement page shows the package scope line.
-- Promo definitions (name, price, inclusions) live in `Project::PROMOS`.
-- **Requires `php artisan migrate`**: migration `2026_11_16_000001` adds two nullable columns and does not touch existing rows.
-- Non-promo clients and existing Care Plan subscriptions are unaffected. The Agreement Summary now also shows the project price for every client who has one.

@@ -278,12 +278,6 @@
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Shown to client as a "View Live Preview" button on their dashboard.</p>
                 </div>
 
-                @if ($promoPackage = $project->promoPackage())
-                    <p class="text-xs font-semibold text-navy dark:text-white bg-gold/10 border border-gold/40 rounded-lg px-2.5 py-2">
-                        Promo project: {{ $promoPackage['name'] }} (${{ number_format($promoPackage['price'] / 100, 2) }} one-time). Keep the price at ${{ number_format($promoPackage['price'] / 100, 2) }} so it matches what the client saw on the website.
-                    </p>
-                @endif
-
                 {{-- Row 3: Total Project Price / Discount, side by side --}}
                 <div class="grid grid-cols-2 gap-4">
                     <div>
@@ -785,12 +779,15 @@
     {{-- Care Plan Agreement --}}
     <div class="bg-white dark:bg-navy rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
         <h3 class="font-semibold text-navy dark:text-white mb-4">Care Plan Agreement</h3>
-        @if ($project->hasDeclinedCarePlan())
-            <p class="text-sm text-gray-600 dark:text-gray-300">
-                Chose <strong class="text-navy dark:text-white">No Care Plan — pay per revision</strong>
-                on {{ $project->carePlanAgreement->agreed_at->format('M j, Y \a\t g:i A') }}.
-                No recurring billing; quote revisions via Payments.
-            </p>
+        @if ($project->hasNoCarePlanOnFile())
+            <div class="flex items-start gap-2.5 text-sm text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-lg px-4 py-3">
+                <span class="shrink-0 text-xs font-bold uppercase tracking-wide bg-amber-500 text-white px-2 py-0.5 rounded">Needs follow-up</span>
+                <span>
+                    No Care Plan on file. This client chose "No Care Plan" on
+                    {{ $project->carePlanAgreement->agreed_at->format('M j, Y') }}, while it was briefly offered.
+                    Care Plans are required again — contact them to choose a plan.
+                </span>
+            </div>
         @elseif ($project->carePlanAgreement)
             <p class="text-sm text-gray-600 dark:text-gray-300">
                 Agreed to <strong class="text-navy dark:text-white">{{ $project->carePlanAgreement->maintenancePlan->name }}</strong>

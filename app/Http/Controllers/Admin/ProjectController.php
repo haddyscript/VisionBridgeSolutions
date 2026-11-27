@@ -108,8 +108,8 @@ class ProjectController extends Controller
 
                 Mail::to($teamRecipients)->send(new SystemAlertMail(
                     'Project Completed — '.$project->name,
-                    $project->hasDeclinedCarePlan()
-                        ? "{$project->user->name}'s project was marked Completed — paid in full and approved. The client chose No Care Plan (pay per revision), so no recurring billing was started."
+                    $project->hasNoCarePlanOnFile()
+                        ? "{$project->user->name}'s project was marked Completed — paid in full and approved. NOTE: this client has no Care Plan on file (chose \"No Care Plan\" while it was briefly offered), so no recurring billing was started. Please follow up so they choose a plan."
                         : "{$project->user->name}'s project was marked Completed — paid in full, approved, and the Website Care Plan is now active.",
                     [
                         'Client' => $project->user->name,

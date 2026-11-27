@@ -238,38 +238,8 @@
                 </div>
             @endif
 
-            @php
-                $promoKey = old('promo', request('promo'));
-                $promoPackage = \App\Models\Project::PROMOS[$promoKey] ?? null;
-            @endphp
-
-            @if ($promoPackage)
-                {{-- $149 promo visitors (homepage "Get Started") — confirms the
-                     offer they clicked, so the price they saw carries straight
-                     into the form with no second-guessing. --}}
-                <div class="mb-6 bg-navy text-white p-6 sm:p-7 border-l-4 border-gold flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
-                    <div class="flex-1">
-                        <span class="inline-block bg-gold text-navy text-xs font-extrabold tracking-widest uppercase px-3 py-1 mb-3">Limited Time Only</span>
-                        <h2 class="font-display text-2xl font-bold">{{ $promoPackage['name'] }}</h2>
-                        <p class="text-white/80 mt-1">
-                            <span class="text-gold font-bold text-xl">${{ number_format($promoPackage['price'] / 100) }}</span>
-                            one-time design fee &middot; no monthly fees required
-                        </p>
-                        <p class="text-xs text-white/55 mt-2">Hosting and domain fees are separate. Website Care Plans are optional.</p>
-                    </div>
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-1.5 text-sm font-semibold">
-                        @foreach ($promoPackage['includes'] as $item)
-                            <li class="flex items-center gap-2"><span class="text-gold">&#10003;</span> {{ $item }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
             <form method="POST" action="{{ route('intake.store') }}" enctype="multipart/form-data">
                 @csrf
-                @if ($promoPackage)
-                    <input type="hidden" name="promo" value="{{ $promoKey }}">
-                @endif
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
@@ -447,7 +417,7 @@
                         ] as $service)
                             <label class="flex items-center gap-2.5 text-base font-medium text-gray-700">
                                 <input type="checkbox" name="services[]" value="{{ $service }}"
-                                       {{ in_array($service, old('services', request()->filled('service') ? [(string) request('service')] : [])) ? 'checked' : '' }}
+                                       {{ in_array($service, old('services', [])) ? 'checked' : '' }}
                                        class="rounded border-gray-300 text-gold focus:ring-gold">
                                 {{ $service }}
                             </label>
@@ -460,7 +430,7 @@
                     <h3 class="font-display text-lg font-bold text-navy mb-5">Website Requirements</h3>
                     <p class="text-sm text-gray-600 mb-1.5">Pages you need, key features, deadlines, or anything else relevant to your project.</p>
                     <textarea name="website_requirements" rows="4" placeholder="e.g. We need a Home, About, Events, and Donate page. We'd like online giving and an events calendar. Hoping to launch by end of next month."
-                              class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold">{{ old('website_requirements', request('promo') === 'landing-149' ? "I'm interested in the Limited-Time \$149 Landing Page offer (up to 5 sections, mobile-friendly design, contact form, basic SEO, one revision round).\n\n" : '') }}</textarea>
+                              class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold">{{ old('website_requirements') }}</textarea>
                     <div class="mt-2">
                         <button type="button" class="ai-suggest-btn inline-flex items-center gap-1.5 text-xs font-medium text-gold-dark bg-gold/10 hover:bg-gold/20 px-3 py-1.5 rounded-full transition-colors"
                                 data-target="website_requirements" data-pool="requirements">
