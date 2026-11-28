@@ -774,324 +774,165 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
 </script>
 
 {{-- ============================================================
-     HERO SECTION — dark theme
+     HERO — VisionBridge marketing poster (2026-11-28 work order).
+     Replaces the old animated dark hero and the homepage video intro.
+     Deliberately static (no entrance/scroll animation), white background,
+     navy & gold, content taken from the approved poster. Device mockup and
+     logo images are cropped from that poster (public/image/hero/).
      ============================================================ --}}
-<section id="hero" class="hero-dark relative min-h-screen flex items-center overflow-hidden" style="background:#0B0F17;">
+@push('head')
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+@endpush
+<style>
+    #hero {
+        --poster-navy: #0E1C3A;
+        --poster-gold: #B8902F;
+        font-family: 'Outfit', 'Inter', sans-serif;
+        background: #FFFFFF;
+    }
+    #hero .poster-headline {
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
+        color: var(--poster-navy);
+        font-size: clamp(2.1rem, 4.6vw, 4.4rem);
+    }
+    #hero .poster-gold-text {
+        background: linear-gradient(180deg, #D8B65E 0%, #B8902F 55%, #96711F 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    #hero .poster-rule { width: 120px; height: 3px; background: linear-gradient(90deg, #B8902F, #D8B65E); }
+    #hero .poster-sub-navy { color: var(--poster-navy); font-weight: 700; letter-spacing: .01em; font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.15; text-transform: uppercase; }
+    #hero .poster-sub-gold { color: var(--poster-gold); font-weight: 700; letter-spacing: .01em; font-size: clamp(1rem, 1.6vw, 1.45rem); line-height: 1.2; text-transform: uppercase; }
+    #hero .poster-line { height: 1.5px; background: linear-gradient(90deg, transparent, rgba(184,144,47,.85)); flex: 1; }
+    #hero .poster-line-r { background: linear-gradient(90deg, rgba(184,144,47,.85), transparent); }
+    #hero .poster-ribbon {
+        background: var(--poster-navy);
+        color: #FFFFFF;
+        font-weight: 600;
+        letter-spacing: .22em;
+        text-transform: uppercase;
+        padding: .6rem 2.4rem;
+        clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+        box-shadow: inset 0 0 0 2px var(--poster-gold);
+        white-space: nowrap;
+    }
+    #hero .poster-build-list li { color: var(--poster-navy); }
+    @media (min-width: 1024px) {
+        #hero .poster-build-list li + li::before {
+            content: '';
+            display: inline-block;
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--poster-gold);
+            margin: 0 1.1rem .18em 0;
+        }
+    }
+    #hero .poster-label { color: var(--poster-navy); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    #hero .poster-cta {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: linear-gradient(180deg, #E2C46F 0%, #C9A84C 50%, #A98429 100%);
+        color: var(--poster-navy);
+        font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        border-radius: 9999px;
+        padding: 1rem 3rem;
+        box-shadow: 0 10px 24px rgba(169,132,41,.28), inset 0 1px 0 rgba(255,255,255,.5);
+        transition: filter .2s ease, box-shadow .2s ease;
+    }
+    #hero .poster-cta:hover { filter: brightness(1.05); box-shadow: 0 12px 28px rgba(169,132,41,.38), inset 0 1px 0 rgba(255,255,255,.5); }
+    #hero .poster-cta:focus-visible { outline: 3px solid var(--poster-navy); outline-offset: 3px; }
+</style>
 
-    {{-- Layer 0 — starfield (reuses the dot-grid texture, recolored via .hero-dark) --}}
-    <div class="hero-grid-dots absolute inset-0 pointer-events-none" style="z-index:0;"></div>
+<section id="hero" class="relative overflow-hidden" aria-labelledby="hero-heading">
 
-    {{-- Layer 0.5 — ambient gradient drift (very subtle color movement) --}}
-    <div class="hero-gradient-shift absolute inset-0 pointer-events-none" style="z-index:0;"></div>
+    {{-- Decorative corner swooshes (navy + gold), echoing the poster. Static. --}}
+    <svg class="absolute top-0 left-0 w-40 sm:w-64 lg:w-80 pointer-events-none" viewBox="0 0 320 200" aria-hidden="true">
+        <path d="M0 0H320C240 18 120 70 0 170Z" fill="#0E1C3A"/>
+        <path d="M0 150C110 70 220 24 320 8" fill="none" stroke="#C9A84C" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <svg class="absolute bottom-0 right-0 w-40 sm:w-64 lg:w-80 pointer-events-none" viewBox="0 0 320 200" aria-hidden="true">
+        <path d="M320 200H0C80 182 200 130 320 30Z" fill="#0E1C3A"/>
+        <path d="M320 50C210 130 100 176 0 192" fill="none" stroke="#C9A84C" stroke-width="7" stroke-linecap="round"/>
+    </svg>
 
-    {{-- Layer 1 — glowing bridge photo along the left edge, faded on its right side so it blends into the hero instead of showing a hard image edge --}}
-    <div id="hero-bridge-left" class="opacity-0 absolute inset-y-0 pointer-events-none hidden md:block" style="left:-300px;width:76%;max-width:1080px;z-index:1;
-         -webkit-mask-image:linear-gradient(to right, black 58%, transparent 87%);
-         mask-image:linear-gradient(to right, black 58%, transparent 97%);">
-        <img src="@assetv('image/landing-glowing-bridge.png')" alt="" class="w-full h-full object-cover" style="object-position:left 55%;">
-    </div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-28 pb-16 lg:pb-20">
 
-    {{-- Layer 1 — mobile-only bridge band: a shorter, full-width strip anchored
-         to the bottom of the hero (not the tall left silhouette used from md up,
-         which has no room to breathe in a single-column mobile layout), faded
-         on its top edge so it reads as ambient atmosphere behind the lower content --}}
-    <div id="hero-bridge-mobile" class="opacity-0 absolute inset-x-0 bottom-0 pointer-events-none block md:hidden" style="height:38%;z-index:1;
-         -webkit-mask-image:linear-gradient(to top, black 45%, transparent 92%);
-         mask-image:linear-gradient(to top, black 45%, transparent 92%);">
-        <img src="@assetv('image/landing-glowing-bridge.png')" alt="" class="w-full h-full object-cover" style="object-position:35% 60%;">
-    </div>
+        <img src="@assetv('image/hero/vbs-logo-on-white.png')" alt="VisionBridge Solutions"
+             width="400" height="215" class="mx-auto w-40 sm:w-52 lg:w-56 h-auto mb-6 lg:mb-4">
 
-    {{-- Layer 1 — very soft light rays, kept off small screens (extra blur/paint cost not worth it there) --}}
-    <div class="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block" style="z-index:1;">
-        <div class="hero-ray hero-ray-1"></div>
-        <div class="hero-ray hero-ray-2"></div>
-    </div>
-
-    {{-- Layer 1 — floating gold particles, populated + animated by GSAP (see @section('scripts') below) --}}
-    <div id="hero-particles" class="absolute inset-0 overflow-hidden pointer-events-none" style="z-index:1;"></div>
-
-    {{-- Layer 1 — mouse-following ambient glow (desktop/pointer devices only — no mouse on touch, see @section('scripts')) --}}
-    <div id="hero-mouse-glow" class="absolute inset-0 pointer-events-none hidden md:block" style="z-index:1;"></div>
-
-    {{-- Layer 1 — atmospheric CSS orbs (GPU-composed, zero CPU) --}}
-    <div class="hero-orb" style="width:580px;height:580px;top:-120px;right:-120px;z-index:1;
-         background:radial-gradient(circle,rgba(44,166,164,.16) 0%,transparent 70%);
-         animation:orb-drift 16s ease-in-out infinite;"></div>
-    <div class="hero-orb" style="width:420px;height:420px;bottom:-80px;left:-80px;z-index:1;
-         background:radial-gradient(circle,rgba(201,168,76,.14) 0%,transparent 70%);
-         animation:orb-drift 20s ease-in-out infinite reverse 3s;"></div>
-    <div class="hero-orb" style="width:260px;height:260px;top:55%;left:58%;z-index:1;
-         background:radial-gradient(circle,rgba(44,166,164,.11) 0%,transparent 70%);
-         animation:orb-drift 11s ease-in-out infinite 1.5s;"></div>
-
-    {{-- Layer 2 — vignette, weighted toward the left/text side --}}
-    <div class="absolute inset-0 pointer-events-none" style="z-index:2;
-         background:radial-gradient(ellipse at 28% 46%,transparent 26%,rgba(0,0,0,.55) 100%);"></div>
-
-    {{-- Layer 2 — grain/noise texture now comes from the sitewide .page-noise
-         overlay (see near the top of this file), which covers the whole page
-         including this hero, so a separate local layer here would just
-         double up the effect on this section alone. --}}
-
-    {{-- Layer 4 — content: two-column grid (text left, device mockup right) --}}
-    <div id="hero-content" class="relative w-full max-w-[92rem] mx-auto px-5 sm:px-6 lg:px-16 xl:px-28 pt-24 lg:pt-28 pb-20" style="z-index:4;">
-        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-10 items-center">
-
-            {{-- LEFT — copy --}}
-            <div class="text-left">
-
-                {{-- Badge --}}
-                <div id="hero-badge" class="relative inline-flex items-center text-xs font-semibold tracking-widest uppercase px-5 py-2 rounded-none mb-7 sm:mb-8 opacity-0"
-                     style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);
-                     backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-                     box-shadow:0 8px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.14);
-                     clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);">
-                    <span class="live-dot"></span>
-                    Website Development &amp; Management
-                </div>
-
-                {{-- Heading --}}
-                <h1 id="hero-heading" class="font-display font-bold leading-tight mb-4 sm:mb-3"
-                    style="font-size:clamp(2.6rem,5.2vw,4.2rem);">
-                    <span style="white-space:nowrap;"><span class="word-wrap"><span class="hero-word text-white">Building</span></span><span class="word-wrap"><span class="hero-word text-white">Websites.</span></span></span><br>
-                    <span style="white-space:nowrap;"><span class="word-wrap"><span class="hero-word shimmer-gold">Expanding</span></span><span class="word-wrap"><span class="hero-word shimmer-gold">Reach.</span></span></span>
+        <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-6 items-center">
+            <div class="text-center lg:text-left">
+                {{-- Same 4-line break as the poster on desktop; on smaller
+                     screens it wraps naturally (but never mid "one-size-fits-all."). --}}
+                <h1 id="hero-heading" class="poster-headline">
+                    Your business isn’t<br class="hidden lg:inline">
+                    <span class="sm:whitespace-nowrap">one-size-fits-all.</span><br class="hidden lg:inline">
+                    Neither should<br class="hidden lg:inline">
+                    <span class="poster-gold-text">your website.</span>
                 </h1>
-
-                {{-- Gold glow divider --}}
-                <div id="hero-glow-line" class="glow-line opacity-0" style="margin:18px 0;"></div>
-
-                {{-- Subtext --}}
-                <p id="hero-subtext" class="text-base sm:text-lg lg:text-xl max-w-[320px] sm:max-w-xl mb-7 sm:mb-8 leading-[1.75] sm:leading-relaxed tracking-wide sm:tracking-normal opacity-0" style="color:rgba(255,255,255,.68);">
-                    Custom websites designed to strengthen your brand, expand your reach, and protect your online presence.
-                </p>
-
-                {{-- CTA buttons --}}
-                <style>
-                    /* Offset-border hover — scoped to just the hero "Book A
-                       Consultation" button via a wrapper, so it doesn't touch
-                       the shared .hero-btn-secondary class used elsewhere
-                       (redesign-teaser section, etc). Two oversized gold
-                       outline frames stay collapsed (invisible) at rest and
-                       expand into view along their own axis (scaleX/scaleY)
-                       only on hover. */
-                    .consult-offset-wrap {
-                        position: relative;
-                        display: inline-block;
-                    }
-                    .consult-offset-wrap::before,
-                    .consult-offset-wrap::after {
-                        content: '';
-                        position: absolute;
-                        pointer-events: none;
-                        box-shadow: inset 0 0 0 2px rgba(201,168,76,.85);
-                        transition: transform .5s cubic-bezier(.16,1,.3,1);
-                    }
-                    .consult-offset-wrap::before {
-                        inset: -7px -16px;
-                        transform-origin: center;
-                        transform: scaleX(0);
-                    }
-                    .consult-offset-wrap::after {
-                        inset: -16px -7px;
-                        transform-origin: center;
-                        transform: scaleY(0);
-                    }
-                    .consult-offset-wrap:hover::before { transform: scaleX(1); }
-                    .consult-offset-wrap:hover::after { transform: scaleY(1); }
-                </style>
-                <div id="hero-ctas" class="flex flex-col sm:flex-row gap-4 mb-9 sm:mb-10">
-                    <a href="{{ route('register') }}" class="hero-btn-primary opacity-0">
-                        <span class="hero-btn-fill" aria-hidden="true"></span>
-                        <span class="hero-btn-content">
-                            Let's Build Your Website
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                            </svg>
-                        </span>
-                    </a>
-                    <div class="consult-offset-wrap opacity-0">
-                        <a href="{{ route('consultation.create') }}" class="hero-btn-secondary">
-                            <span class="hero-btn-fill" aria-hidden="true"></span>
-                            <span class="hero-btn-content">
-                                <svg class="w-4 h-4 shrink-0 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                                Book A Consultation
-                            </span>
-                        </a>
-                    </div>
-                </div>
-
-                {{-- Social proof row --}}
-                <div id="hero-trust" class="flex items-center gap-3 opacity-0">
-                    <div id="hero-avatars" class="flex -space-x-2">
-                        <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="background:#2CA6A4;border-color:#0B0F17;">J</div>
-                        <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="background:#465360;border-color:#0B0F17;">M</div>
-                        <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold" style="background:#C9A84C;border-color:#0B0F17;color:#2F3A45;">S</div>
-                        <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="background:#1F7A78;border-color:#0B0F17;">A</div>
-                    </div>
-                    <div class="h-4 w-px" style="background:rgba(255,255,255,.18);"></div>
-                    <p class="text-sm" style="color:rgba(255,255,255,.55);">
-                        Trusted by <span style="color:rgba(255,255,255,.92);font-weight:600;"><span id="hero-trust-count" data-count-to="20">0</span>+ organizations</span>
-                    </p>
-                </div>
-
-                {{-- Compact laptop image, mobile/tablet only — the full device-frame
-                     +orbit-rings treatment is desktop-only (sized/positioned relative
-                     to the wide right column), so this is a simpler standalone visual
-                     to keep the mobile hero from feeling empty below the fold.
-
-                     Outer #hero-device-mobile-frame carries the idle floating
-                     animation (CSS, mobile-design.css) and layout spacing; inner
-                     #hero-device-mobile keeps GSAP's own entrance opacity/y/scale
-                     tween — same frame/device split already used by the desktop
-                     #hero-device-frame/#hero-device pair above, so the CSS float
-                     animation and GSAP's inline transform never fight over the
-                     same element (see the comment on #hero-device-frame's own
-                     idle-float CSS rule in layouts/app.blade.php for why). --}}
-                <div id="hero-device-mobile-frame" class="relative mt-12 mb-6 lg:hidden mx-auto" style="max-width:380px;aspect-ratio:4/3.3;border-radius:16px;z-index:0;">
-                    {{-- Gold halo — large, very soft static glow behind the laptop.
-                         Opacity lives in the gradient's own alpha (.13 ≈ 13%,
-                         within the requested 10–15%) rather than a separate
-                         opacity property, so it can't double up with the
-                         opacity-0→1 GSAP fade-in below. No z-index here — the
-                         frame's own explicit z-index:0 above makes it a real
-                         stacking context, so plain DOM order (this sits before
-                         #hero-device-mobile below) is enough to keep it behind
-                         the laptop without a negative z-index risking escaping
-                         to some distant ancestor's stacking context instead. --}}
-                    <div id="hero-halo-mobile" class="absolute opacity-0 pointer-events-none" style="
-                         width:170%;height:170%;top:50%;left:50%;transform:translate(-50%,-50%);
-                         border-radius:50%;
-                         background:radial-gradient(circle, rgba(201,168,76,.13) 0%, transparent 70%);
-                         filter:blur(42px);"></div>
-
-                    {{-- Rotating halo — faint conic-gradient ring behind the laptop
-                         (a uniform-color ring wouldn't visibly read as rotating at
-                         all — same reason the desktop #hero-halo uses a conic
-                         gradient instead of a plain radial one). Sized larger and
-                         less blurred than a first pass so it actually peeks out
-                         past the laptop's rounded mask edges instead of dissolving
-                         into the background. --}}
-                    <div id="hero-halo-mobile-ring" class="absolute opacity-0 pointer-events-none" style="
-                         width:175%;height:175%;top:50%;left:50%;transform:translate(-50%,-50%);
-                         border-radius:50%;
-                         background:conic-gradient(from 0deg, rgba(201,168,76,0) 0%, rgba(255,201,77,.30) 18%, rgba(201,168,76,0) 42%, rgba(255,201,77,.22) 68%, rgba(201,168,76,0) 100%);
-                         filter:blur(9px);"></div>
-
-                    {{-- Gold light trail — a bright arc slowly orbiting the laptop
-                         (desktop's equivalent is #hero-orbit); much slower here
-                         (20–30s vs desktop's 9s) and simplified to one bloom +
-                         one bright core layer instead of desktop's three, since
-                         this reads as a background detail on the smaller mobile
-                         canvas rather than a focal effect. dasharray total
-                         (80+934=1014) matches this ellipse's own
-                         Ramanujan-approximated circumference so the loop has no
-                         visible seam. linear easing (not ease-in-out) since a
-                         constant-speed sweep is what actually reads as "orbiting"
-                         on a closed path. --}}
-                    <svg id="hero-trail-mobile" class="opacity-0" viewBox="0 0 400 300" style="position:absolute;top:-14%;left:-8%;width:116%;height:128%;pointer-events:none;">
-                        <ellipse cx="200" cy="150" rx="190" ry="130" fill="none" stroke="rgba(201,168,76,.14)" stroke-width="1.5"/>
-                        <ellipse id="hero-trail-mobile-bloom" cx="200" cy="150" rx="190" ry="130" fill="none" stroke="#FF8C1A" stroke-width="7" stroke-linecap="round" stroke-dasharray="80 934"/>
-                        <ellipse id="hero-trail-mobile-core" cx="200" cy="150" rx="190" ry="130" fill="none" stroke="#FFE8A8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="80 934"/>
-                    </svg>
-
-                    <div id="hero-device-mobile" class="opacity-0 absolute inset-0" style="border-radius:16px;overflow:hidden;
-                         -webkit-mask-image:radial-gradient(ellipse 70% 64% at 50% 48%, black 60%, transparent 100%);
-                         mask-image:radial-gradient(ellipse 70% 64% at 50% 48%, black 60%, transparent 100%);">
-                        <img src="@assetv('image/laptop-tillted.png')" alt="VisionBridge website preview on a laptop"
-                             class="absolute inset-0 w-full h-full object-cover" style="object-position:50% 40%;">
-                    </div>
-                </div>
+                <div class="poster-rule mx-auto lg:mx-0 mt-6 mb-5"></div>
+                <p class="poster-sub-navy">More Than a Website.</p>
+                <p class="poster-sub-gold mt-1.5">A Business Platform Built for You.</p>
             </div>
 
-            {{-- RIGHT — device mockup + rating row (desktop only) --}}
-            <div id="hero-laptop-parallax" class="relative hidden lg:block" style="padding:24px 0 0;">
-                {{-- Frame carries the explicit aspect-ratio box that both the
-                     device image and the orbit ring anchor to — keeps the
-                     orbit's percentage sizing tied to the laptop itself
-                     instead of the much larger column wrapper around it. --}}
-                <div id="hero-device-frame" class="relative" style="aspect-ratio:4/3.3;transform:scale(1.12);transform-origin:center;">
-                    {{-- Halo — soft diffuse glow disc slowly rotating behind the laptop,
-                         distinct from the thin sparkling orbit rings above it. A
-                         conic-gradient (not a uniform radial one) so the rotation is
-                         actually visible instead of looking static while spinning. --}}
-                    <div id="hero-halo" class="absolute opacity-0 pointer-events-none" style="
-                         width:150%;height:150%;top:50%;left:50%;transform:translate(-50%,-50%);
-                         border-radius:50%;z-index:-1;
-                         background:conic-gradient(from 0deg,
-                             rgba(201,168,76,0) 0%,
-                             rgba(201,168,76,.32) 12%,
-                             rgba(201,168,76,0) 30%,
-                             rgba(255,157,46,.24) 50%,
-                             rgba(201,168,76,0) 68%,
-                             rgba(223,192,106,.28) 85%,
-                             rgba(201,168,76,0) 100%);
-                         filter:blur(46px);"></div>
+            <div>
+                <img src="@assetv('image/hero/vbs-devices-home-services.png')"
+                     alt="A sample home-services website shown on a laptop, phone, and tablet"
+                     width="920" height="450" class="w-full h-auto">
+            </div>
+        </div>
 
-                    {{-- Orbit ring — sparkling arc continuously circling the laptop --}}
-                    <svg id="hero-orbit" viewBox="0 0 600 480" class="opacity-0" style="position:absolute;top:-16%;right:-18%;bottom:-16%;left:6%;pointer-events:none;z-index:0;">
-                        {{-- Outer ring --}}
-                        <ellipse cx="300" cy="240" rx="272" ry="178" fill="none" stroke="rgba(201,168,76,.16)" stroke-width="1.5"/>
-                        <ellipse id="hero-orbit-bloom" cx="300" cy="240" rx="272" ry="178" fill="none" stroke="#FF8C1A" stroke-width="9" stroke-linecap="round" stroke-dasharray="110 1319"/>
-                        <ellipse id="hero-orbit-mid" cx="300" cy="240" rx="272" ry="178" fill="none" stroke="#FFC94D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="110 1319"/>
-                        <ellipse id="hero-orbit-glow" cx="300" cy="240" rx="272" ry="178" fill="none" stroke="#FFF6DC" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="110 1319"/>
-                        {{-- Inner ring — smaller, counter-rotating at a different speed than
-                             the outer ring; two rings spinning opposite ways at different
-                             depths reads as a spiral/vortex instead of one flat circle. --}}
-                        <ellipse cx="300" cy="240" rx="190" ry="124" fill="none" stroke="rgba(201,168,76,.14)" stroke-width="1.2"/>
-                        <ellipse id="hero-orbit-inner-mid" cx="300" cy="240" rx="190" ry="124" fill="none" stroke="#FF9D2E" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 927"/>
-                        <ellipse id="hero-orbit-inner-glow" cx="300" cy="240" rx="190" ry="124" fill="none" stroke="#FFF6DC" stroke-width="1" stroke-linecap="round" stroke-dasharray="70 927"/>
-                    </svg>
+        {{-- What We Build --}}
+        <div class="mt-10 lg:mt-12">
+            <div class="flex items-center gap-3 sm:gap-5">
+                <span class="poster-line"></span>
+                <h2 class="poster-ribbon text-sm sm:text-base">What We Build</h2>
+                <span class="poster-line poster-line-r"></span>
+            </div>
+            <ul class="poster-build-list mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-center max-w-2xl mx-auto lg:max-w-none lg:flex lg:flex-wrap lg:justify-center lg:gap-x-5 text-base sm:text-lg lg:text-xl">
+                <li>Custom website design</li>
+                <li>Automated notifications</li>
+                <li>Customer communication</li>
+                <li>Business workflows</li>
+            </ul>
+        </div>
 
-                    <div id="hero-device" class="opacity-0 absolute inset-0" style="border-radius:18px;overflow:hidden;
-                         -webkit-mask-image:radial-gradient(ellipse 70% 64% at 50% 48%, black 60%, transparent 100%);
-                         mask-image:radial-gradient(ellipse 70% 64% at 50% 48%, black 60%, transparent 100%);">
-                        <img src="@assetv('image/laptop-tillted.png')" alt="VisionBridge website preview on a laptop"
-                             class="absolute inset-0 w-full h-full object-cover" style="object-position:50% 40%;">
-                    </div>
+        {{-- Who We Are / How You Benefit --}}
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 max-w-5xl mx-auto">
+            <div class="flex items-start gap-4 md:pr-10 md:border-r md:border-[#C9A84C]/50">
+                <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 text-[#B8902F]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="9" y="12" width="46" height="31" rx="3"/>
+                    <path d="M4 49h56l-3 4H7z" stroke-linejoin="round"/>
+                    <path d="M26 22l-6 6 6 6M38 22l6 6-6 6M34 20l-4 16" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <h2 class="poster-label text-lg sm:text-xl">Who We Are</h2>
+                    <p class="mt-1 text-base sm:text-lg text-[#1B2A4A] leading-snug">A custom website design company building business platforms around your needs.</p>
                 </div>
-
-                <div class="float-card float-card-2 hero-glass-card opacity-0" id="hero-support-card" style="top:64%;right:-17%;width:168px;padding:14px 16px;">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#C9A84C 0%,#8B5A2B 100%);box-shadow:0 4px 10px rgba(0,0,0,.35);">
-                            <svg class="w-5 h-5" fill="#FFFFFF" stroke="none" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold leading-tight mb-0.5" style="color:rgba(255,255,255,.95);">5-Star Support</p>
-                            <p class="text-xs" style="color:rgba(255,255,255,.55);">Always available</p>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Rating row, sitting just under the laptop's base like the reference layout --}}
-                <div id="hero-rating-row" class="flex gap-4" style="margin-top:0.7rem;position:relative;z-index:3;">
-                    <div class="hero-rating-card hero-glass-card opacity-0" id="hero-rating-1">
-                        <div class="hero-rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                        <p class="hero-rating-quote">"Exceeded our expectations from day one."</p>
-                        <p class="hero-rating-attr">— Ministry Client</p>
-                    </div>
-                    <div class="hero-rating-card hero-glass-card opacity-0" id="hero-rating-2">
-                        <div class="hero-rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                        <p class="hero-rating-quote">"Fast, responsive, and truly professional."</p>
-                        <p class="hero-rating-attr">— Nonprofit Partner</p>
-                    </div>
-                    <div class="hero-rating-card hero-glass-card opacity-0" id="hero-rating-3">
-                        <div class="hero-rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                        <p class="hero-rating-quote">"A website that finally reflects who we are."</p>
-                        <p class="hero-rating-attr">— Small Business Owner</p>
-                    </div>
+            </div>
+            <div class="flex items-start gap-4 md:pl-10">
+                <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 text-[#B8902F]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="30" cy="34" r="22"/>
+                    <circle cx="30" cy="34" r="14"/>
+                    <circle cx="30" cy="34" r="6"/>
+                    <path d="M30 34l22-22M46 12l6 0 0 6M52 12l-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <h2 class="poster-label text-lg sm:text-xl">How You Benefit</h2>
+                    <p class="mt-1 text-base sm:text-lg text-[#1B2A4A] leading-snug">A professional online presence and a customer experience designed around your business.</p>
                 </div>
             </div>
         </div>
-    </div>
 
-    {{-- Scroll indicator --}}
-    <div id="hero-scroll-cue" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0" style="z-index:4;">
-        <span class="text-xs tracking-widest uppercase" style="color:rgba(255,255,255,.70);">Scroll</span>
-        <div class="w-5 h-8 rounded-full flex items-start justify-center pt-1.5"
-             style="border:1.5px solid rgba(255,255,255,.40);">
-            <div id="hero-scroll-dot" class="w-1 h-2 rounded-full" style="background:rgba(201,168,76,.9);animation:scroll-dot 1.9s ease-in-out infinite;"></div>
+        {{-- Call to action --}}
+        <div class="mt-11 text-center">
+            <a href="{{ route('intake.create') }}" class="poster-cta text-base sm:text-lg w-full sm:w-auto">Start Your Project</a>
+            <div class="mt-5 flex items-center justify-center gap-4 max-w-xl mx-auto">
+                <span class="poster-line"></span>
+                <span class="text-[#0E1C3A] text-base sm:text-lg tracking-wide">visionbridgesolutions.com</span>
+                <span class="poster-line poster-line-r"></span>
+            </div>
         </div>
     </div>
 </section>
@@ -3463,58 +3304,11 @@ $bridgeCableDivider = '<svg viewBox="0 0 800 60" preserveAspectRatio="none" widt
         initRevealSections();
         initJoinVisionReveal();
 
-        // ============================================================
-        //  HERO — page-load entrance timeline (no ScrollTrigger needed:
-        //  hero is always the first thing visible on load)
-        // ============================================================
-        // "Trusted by N+ organizations" — counts up from 0 to the real figure
-        // the instant the trust row starts fading in (triggered via onStart
-        // on its tween below), rather than a plain static number.
-        function animateHeroTrustCount() {
-            const el = document.getElementById('hero-trust-count');
-            if (!el) return;
-            const target = parseInt(el.dataset.countTo, 10) || 20;
-
-            gsap.fromTo(el, { textContent: 0 }, {
-                textContent: target,
-                duration: 1.3,
-                ease: 'power2.out',
-                snap: { textContent: 1 },
-            });
-        }
-
-        // Starts paused — held until the video intro overlay (app.blade.php)
-        // finishes and dispatches 'intro:complete', so the hero reveal plays
-        // right after the intro clears instead of finishing silently underneath it.
-        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.3, paused: true });
-
-        heroTl
-            .fromTo('#hero-bridge-left', { opacity:0 }, { opacity:0.55, duration:1.4, ease:'power2.out' }, 0)
-            .fromTo('#hero-bridge-mobile', { opacity:0 }, { opacity:0.6, duration:1.4, ease:'power2.out' }, 0)
-            .fromTo('#hero-badge',      { opacity:0, y:22  }, { opacity:1, y:0, duration:0.65 }, 0.15)
-            .from ('.hero-word',        { y:'110%', opacity:0, duration:0.75, stagger:0.09 }, '-=0.30')
-            .fromTo('#hero-glow-line',  { opacity:0, scaleX:0 }, { opacity:1, scaleX:1, duration:0.70, ease:'power2.out' }, '-=0.15')
-            .fromTo('#hero-subtext',    { opacity:0, y:26  }, { opacity:1, y:0, duration:0.60 }, '-=0.35')
-            .fromTo('#hero-ctas > a, #hero-ctas > .consult-offset-wrap', { opacity:0, y:22  }, { opacity:1, y:0, duration:0.50, stagger:0.13 }, '-=0.30')
-            .fromTo('#hero-trust',      { opacity:0, y:18  }, { opacity:1, y:0, duration:0.50, onStart: animateHeroTrustCount }, '-=0.20')
-            // Device mockup + its floating cards — a beat behind the copy so
-            // the eye lands on the heading first, matching the reference layout
-            .fromTo('#hero-device',     { opacity:0, y:30, scale:0.96 }, { opacity:1, y:0, scale:1, duration:0.85, ease:'power3.out' }, '-=0.55')
-            .fromTo('#hero-device-mobile', { opacity:0, y:24, scale:0.96 }, { opacity:1, y:-10, scale:1.25, duration:0.80, ease:'power3.out' }, '-=0.55')
-            .fromTo('#hero-halo-mobile',      { opacity:0 }, { opacity:1, duration:1.1 }, '-=0.60')
-            .fromTo('#hero-halo-mobile-ring', { opacity:0 }, { opacity:1, duration:0.90 }, '-=0.95')
-            .fromTo('#hero-trail-mobile',     { opacity:0 }, { opacity:1, duration:0.90 }, '-=0.75')
-            .fromTo('#hero-halo',       { opacity:0 }, { opacity:1, duration:1.1 }, '-=0.60')
-            .fromTo('#hero-orbit',      { opacity:0 }, { opacity:1, duration:0.90 }, '-=0.95')
-            .fromTo('#hero-support-card', { opacity:0, y:-14 }, { opacity:1, y:0, duration:0.55 }, '-=0.45')
-            .fromTo('.hero-rating-card', { opacity:0, y:18 }, { opacity:1, y:0, duration:0.55, stagger:0.12 }, '-=0.35')
-            .fromTo('#hero-scroll-cue', { opacity:0 }, { opacity:1, duration:0.70 }, '-=1.60');
-
-        if (document.getElementById('intro-overlay')) {
-            window.addEventListener('intro:complete', () => heroTl.play(), { once: true });
-        } else {
-            heroTl.play(); // no intro overlay present — play immediately as before
-        }
+        // HERO — no entrance animation. The homepage hero is the static
+        // marketing poster (2026-11-28 work order), so the old GSAP entrance
+        // timeline and the video-intro wait were removed. The particle /
+        // mouse-glow / parallax / exit blocks below already no-op because
+        // their #hero-* elements no longer exist.
 
         // ============================================================
         //  HERO BACKGROUND — floating gold particles

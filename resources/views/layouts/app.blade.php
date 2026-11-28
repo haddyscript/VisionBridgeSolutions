@@ -2697,27 +2697,10 @@
 </head>
 <body class="font-sans antialiased text-gray-800 bg-white">
 
-    {{-- Full-page video intro — homepage only. Plays once, then shrinks
-         away (gravity-pull) to reveal the site. See #intro-overlay script
-         further down for behavior. --}}
-    @if (request()->routeIs('home'))
-        <div id="intro-overlay" style="position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;">
-            <video id="intro-video" autoplay muted playsinline preload="metadata"
-                   style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-                <source src="@assetv('videos/Web_development_company_hero_video.mp4')" type="video/mp4">
-            </video>
-            <button id="intro-skip" type="button"
-                    style="position:fixed;bottom:24px;right:24px;z-index:10000;display:inline-flex;align-items:center;gap:6px;
-                           background:rgba(255,255,255,0.08);border:1px solid rgba(201,168,76,0.45);color:#DFC06A;
-                           font-size:0.8rem;font-weight:600;letter-spacing:0.04em;padding:10px 18px;border-radius:30px;
-                           backdrop-filter:blur(10px);cursor:pointer;transition:background 0.2s ease,border-color 0.2s ease;">
-                Skip Intro
-                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
-                </svg>
-            </button>
-        </div>
-    @endif
+    {{-- The homepage's full-page video intro (#intro-overlay) was removed
+         2026-11-28: the static marketing-poster hero must be the first thing
+         visitors see, with no animation. The intro script further down
+         no-ops when #intro-overlay is absent. --}}
 
     {{-- Full-screen opening transition — careers page only. The real page
          content underneath is already fully rendered by the time this
@@ -2804,7 +2787,10 @@
     @php $homeAnchor = request()->routeIs('home') ? '' : route('home'); @endphp
 
     <!-- Navigation -->
-    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 @if(request()->routeIs('home')) nav-on-dark-hero @endif @if(request()->routeIs('contact')) nav-force-dark @endif" style="padding:12px 16px 0;will-change:transform;">
+    {{-- No nav-on-dark-hero on the homepage any more: its hero is now the
+         white marketing poster, so the nav uses its normal (dark-on-light)
+         colors there too. --}}
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 @if(request()->routeIs('contact')) nav-force-dark @endif" style="padding:12px 16px 0;will-change:transform;">
 
         {{-- Floating pill inner wrapper --}}
         <div id="nav-inner" class="mx-auto flex items-center justify-between px-5 sm:px-7" style="height:60px;">

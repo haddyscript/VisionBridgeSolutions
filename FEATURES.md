@@ -1841,3 +1841,28 @@ What stays:
 - **Session keep-alive.** While unsent text is in the form, the page pings `GET /portal/keepalive` every 10 minutes, so a long write-up doesn't outlast the 2-hour login session.
 - **No more "Page Expired" page on this form.** If the session still expires, the client is sent back to the form, or to the login page first if they were logged out, and then returned to the form. A message explains the request wasn't sent and their text was saved. The log records this as "session expired … draft kept in their browser".
 
+## 131. Homepage Hero Replaced with the VisionBridge Marketing Poster (2026-11-28)
+
+- The top of the homepage is now a **static section built from the approved marketing poster**: a white background, navy and gold colors, and **no animation**. It's the first thing visitors see.
+  - Gold-on-white VisionBridge logo.
+  - Headline: **"Your business isn't one-size-fits-all. Neither should your website."** ("your website." in gold).
+  - "More Than a Website. / A Business Platform Built for You."
+  - Laptop, tablet and phone showing the sample home-services website.
+  - **What We Build:** custom website design, automated notifications, customer communication, business workflows.
+  - **Who We Are** and **How You Benefit**.
+  - **Start Your Project** button (opens the Get Started form) and "visionbridgesolutions.com".
+- **Removed:**
+  - the old animated dark hero ("Building Websites. Expanding Reach.", particles, orbit rings, rating cards and its explanatory paragraph) and its GSAP entrance timeline;
+  - the full-page **intro video** on the homepage;
+  - the light-on-dark navbar mode on the homepage. The nav now uses its normal colors over the white hero.
+- **Responsive.**
+  - Desktop: two columns, with the poster's 4-line headline.
+  - Tablet and phone: stacked, with the What We Build list as a 2×2 grid.
+  - Tested at 1440px, 768px and 375px wide.
+- Headline font: Outfit (Google Fonts), loaded only on the homepage.
+- Images are cropped from the poster:
+  - `public/image/hero/vbs-devices-home-services.png`
+  - `public/image/hero/vbs-logo-on-white.png`
+
+  Swap in higher-resolution originals there if available.
+
